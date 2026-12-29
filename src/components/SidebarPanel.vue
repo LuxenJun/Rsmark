@@ -2,8 +2,9 @@
 import { computed } from "vue";
 import type { Panel } from "../composables/useSidebar";
 
-const props = defineProps<{ panel: Panel; expanded: boolean; dragging: boolean }>();
+const props = defineProps<{ panel: Panel; expanded: boolean; dragging: boolean; busy: boolean }>();
 defineEmits<{
+  directory: [];
   toggle: [];
   start: [event: PointerEvent];
   move: [event: PointerEvent];
@@ -18,8 +19,9 @@ const action = computed(() => (props.expanded ? "收起" : "展开") + label.val
   <aside :class="[panel, { collapsed: !expanded }]" :aria-label="label + '栏'">
     <div class="panel-title">
       <strong v-if="expanded">{{ panel === "files" ? "文件" : "文档提纲" }}</strong>
-      <button v-if="expanded && panel === 'files'" disabled title="选择目录" aria-label="选择目录">
+      <button v-if="expanded && panel === 'files'" class="directory-picker" :disabled="busy" title="选择文件夹" aria-label="选择文件夹" @click="$emit('directory')">
         <i class="icon open" />
+        <span>选择文件夹</span>
       </button>
       <button
         :title="action"

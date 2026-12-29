@@ -92,6 +92,32 @@ button:enabled:hover { background: #e2eaf5; color: var(--blue); }
   border-radius: 50%;
   background: #cd690c;
 }
+.status.saved { color: #24704f; }
+.status.saved::before { background: currentColor; }
+.progress, .choose-root, .files small { color: var(--muted); }
+.choose-root { padding-inline: 8px; }
+.empty-document { height: 100%; display: grid; place-items: center; }
+.empty-document button { color: var(--blue); background: #eef5ff; padding: 9px 15px; }
+.plain-text { white-space: pre-wrap; tab-size: 4; }
+.plain-text > div { min-height: 1.8em; }
+.open-error {
+  position: fixed;
+  z-index: 2;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(600px, 90vw);
+  padding: 6px 8px 6px 16px;
+  background: #fff4f1;
+  color: #982c17;
+  border: 1px solid #efc6ba;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.open-error button { font-size: 20px; }
 .modes { background: #e9eef5; padding: 2px; border-radius: 7px; color: var(--muted); }
 .modes button { min-width: 84px; }
 .modes [aria-pressed="true"] { color: white; background: var(--blue); }
@@ -120,6 +146,8 @@ aside {
   gap: 8px;
 }
 .panel-title strong { margin-right: auto; color: var(--ink); font-size: 15px; }
+.directory-picker { padding-inline: 7px; color: var(--blue); }
+.directory-picker span { font-size: 12px; }
 .collapsed .panel-title { padding: 0; justify-content: center; }
 .panel-body, main {
   overflow: auto;
@@ -142,6 +170,7 @@ aside {
 .row .icon { width: 17px; height: 17px; color: #73859b; }
 .row :is(.down, .right) { width: 13px; color: var(--muted); }
 .row .folder { color: #efbb57; }
+.root-row small { margin-left: auto; color: var(--muted); font-size: 11px; }
 .selected { color: var(--blue); font-weight: 600; background: #e1edff; }
 .selected .file { color: inherit; }
 .recent {
